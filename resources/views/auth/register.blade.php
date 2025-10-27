@@ -7,6 +7,7 @@
 @if(session()->has("failed"))
     <div class="alert alert-danger">{{session()->get("failed")}}</div>
 @endif
+<div>
 <h3>Register</h3>
     <form method="POST" action="{{ route('register.post') }}">
         @csrf
@@ -45,5 +46,5 @@
         </div> -->
         <button type="submit" style="margin-left:80px; width:100px;" class="btn btn-primary">Register</button>
     </form>
-    
+</div> 
 @endsection

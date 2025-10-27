@@ -22,7 +22,7 @@ class AuthController extends Controller
         ]);
         $credentials=$request->only('email','password');
         if(Auth::attempt($credentials)){
-            return redirect()->intended('welcome');
+            return redirect(route('welcome'));
         }
         return redirect('login')->with('failed',"Login failed");
     }
@@ -45,5 +45,9 @@ class AuthController extends Controller
             return redirect(route("login"))->with("success","User registration successfull");
         }
         return redirect(route("register"))->with("failed","User registration failed");
+    }
+    function logout(){
+        Auth::logout();
+        return redirect(route('login'));
     }
 }

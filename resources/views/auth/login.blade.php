@@ -7,6 +7,7 @@
 @if(session()->has("failed"))
     <div class="alert alert-danger">{{session()->get("failed")}}</div>
 @endif
+<div>
 <h3>Login</h3>
     <form method="POST" action="{{route('login.post')}}">
         @csrf
@@ -27,7 +28,8 @@
                     {{$errors->first('password')}}</span>
             @endif
         </div>
-        <button type="submit" style="margin-left:80px; width:100px;" class="btn btn-primary">Login</button>
+        <button type="submit" style="margin-left:80px; width:100px; margin-top:15px; margin-bottom:15px" class="btn btn-primary">Login</button>
     </form>
-    
+    <a href="{{route('register')}}">Create new acoount</a>
+</div>
 @endsection
